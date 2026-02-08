@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Universitas Jenderal Achmad Yani (Unjani) Kampus Cimahi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #003366;
+            --secondary-color: #CC0000;
+            --accent-color: #FFCC00;
+            --light-color: #F5F5F5;
+            --dark-color: #333333;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.95)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            border: 3px solid var(--accent-color);
+        }
+        
+        .logo i {
+            font-size: 50px;
+            color: var(--primary-color);
+        }
+        
+        .header-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .header-text p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 10px;
+            display: block;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 40px 0;
+        }
+        
+        section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+        }
+        
+        /* Card Styles */
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .info-box {
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .info-item i {
+            color: var(--secondary-color);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .rating {
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+        
+        /* Vision & Mission */
+        .vision-mission {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+        
+        .vision-card {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vision-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .mission-list {
+            list-style-type: none;
+        }
+        
+        .mission-list li {
+            margin-bottom: 20px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .mission-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Contact & Map */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+        
+        .contact-info .info-item {
+            margin-bottom: 25px;
+        }
+        
+        .map-placeholder {
+            background-color: #e9e9e9;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .vision-mission, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+            }
+            
+            .nav-links a {
+                padding: 15px 20px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-text h1 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .header-text h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="header-text">
+                    <h1>Universitas Jenderal Achmad Yani (Unjani)</h1>
+                    <p>Kampus Cimahi - Unggul, Berjiwa Kebangsaan, dan Berwawasan Lingkungan</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container container">
+            <div class="logo-small">
+                <h3 style="color: white;">UNJANI</h3>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about"><i class="fas fa-info-circle"></i> Tentang Kampus</a></li>
+                <li><a href="#visi-misi"><i class="fas fa-bullseye"></i> Visi & Misi</a></li>
+                <li><a href="#contact"><i class="fas fa-map-marker-alt"></i> Lokasi & Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">Tentang Kampus</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Universitas Jenderal Achmad Yani (Unjani) Kampus Cimahi merupakan salah satu perguruan tinggi terkemuka di Jawa Barat yang berlokasi strategis di Kota Cimahi. Kampus ini memiliki komitmen untuk memberikan pendidikan berkualitas yang berdaya saing internasional dengan tetap mengedepankan jiwa kebangsaan dan wawasan lingkungan.</p>
+                    <p>Dengan fasilitas modern dan dosen-dosen yang kompeten di bidangnya, Unjani Cimahi telah menghasilkan lulusan-lulusan yang berkarakter dan siap bersaing di dunia kerja. Kampus ini menawarkan berbagai program studi yang relevan dengan kebutuhan industri dan pembangunan nasional.</p>
+                    <div class="card">
+                        <h3>Fokus Pendidikan Unjani</h3>
+                        <p>Unjani Cimahi fokus pada pengembangan pendidikan yang tidak hanya menekankan aspek akademik tetapi juga pembentukan karakter mahasiswa dengan nilai-nilai luhur Jenderal Achmad Yani. Kampus ini juga aktif dalam penelitian dan pengabdian masyarakat yang inovatif dan berorientasi pada solusi.</p>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <h3>Informasi Kampus</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div>
+                            <strong>Alamat</strong>
+                            <p>Jl. Terusan Jenderal Sudirman, Cimahi, Kec. Cimahi Tengah, Kota Cimahi, Jawa Barat 40525.</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Jam Operasional</strong>
+                            <p>Senin - Jumat: 08.00–16.00<br>Sabtu dan Minggu: Tutup</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Telepon</strong>
+                            <p>+62 22 6656190</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <strong>Rating</strong>
+                            <p>4.4/5 bintang</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Vision & Mission Section -->
+        <section id="visi-misi">
+            <h2 class="section-title">Visi & Misi</h2>
+            <div class="vision-mission">
+                <div class="vision-card">
+                    <h3>Visi</h3>
+                    <p><em>"Menjadi Universitas yang Unggul, Berjiwa Kebangsaan, dan Berwawasan Lingkungan."</em></p>
+                </div>
+                <div class="mission-card card">
+                    <h3>Misi</h3>
+                    <p>Untuk mencapai visi tersebut, Unjani menjalankan beberapa poin misi utama:</p>
+                    <ul class="mission-list">
+                        <li><strong>Pendidikan Bermutu:</strong> Menyelenggarakan pengelolaan pendidikan tinggi yang akuntabel, transparan, dan berdaya saing internasional dengan berbasis teknologi informasi.</li>
+                        <li><strong>Karakter Bangsa:</strong> Menyelenggarakan pendidikan yang membentuk karakter mahasiswa dengan jiwa kebangsaan dan nilai-nilai luhur Jenderal Achmad Yani.</li>
+                        <li><strong>Inovasi & Riset:</strong> Melaksanakan penelitian dan pengabdian masyarakat yang inovatif dan relevan dengan kebutuhan pembangunan nasional.</li>
+                        <li><strong>Wawasan Lingkungan:</strong> Mengembangkan budaya akademik yang peduli terhadap kelestarian lingkungan hidup.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact & Location Section -->
+        <section id="contact">
+            <h2 class="section-title">Lokasi & Kontak</h2>
+            <div class="contact-container">
+                <div class="contact-info card">
+                    <h3>Hubungi Kami</h3>
+                    <div class="info-item">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <strong>Alamat Lengkap</strong>
+                            <p>Universitas Jenderal Achmad Yani (Unjani)<br>
+                            Kampus Cimahi<br>
+                            Jl. Terusan Jenderal Sudirman,<br>
+                            Cimahi, Kec. Cimahi Tengah,<br>
+                            Kota Cimahi, Jawa Barat 40525</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Telepon</strong>
+                            <p>+62 22 6656190</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@unjani.ac.id</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Jam Pelayanan</strong>
+                            <p>Senin - Jumat: 08.00 - 16.00 WIB</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div class="card">
+                        <h3>Peta Lokasi</h3>
+                        <div class="map-placeholder">
+                            <i class="fas fa-map"></i>
+                            <p>Peta interaktif lokasi Unjani Kampus Cimahi</p>
+                            <p style="font-size: 0.9rem; margin-top: 10px;">(Koordinat: -6.8875, 107.5394)</p>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.9rem;">Kampus Unjani Cimahi terletak di pusat Kota Cimahi dengan akses yang mudah dari berbagai arah. Dekat dengan pusat perbelanjaan, fasilitas kesehatan, dan transportasi umum.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Universitas Jenderal Achmad Yani</h3>
+                    <p>Kampus Cimahi - Unggul, Berjiwa Kebangsaan, dan Berwawasan Lingkungan.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Informasi Kontak</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Terusan Jenderal Sudirman, Cimahi, Jawa Barat 40525</p>
+                    <p><i class="fas fa-phone"></i> +62 22 6656190</p>
+                    <p><i class="fas fa-clock"></i> Senin - Jumat: 08.00–16.00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Tautan Cepat</h3>
+                    <p><a href="#about" style="color: white; text-decoration: none;">Tentang Kampus</a></p>
+                    <p><a href="#visi-misi" style="color: white; text-decoration: none;">Visi & Misi</a></p>
+                    <p><a href="#contact" style="color: white; text-decoration: none;">Lokasi & Kontak</a></p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Universitas Jenderal Achmad Yani (Unjani) Kampus Cimahi. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
